@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live World Clock – Yonela</title>
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: #f9fafb;
+      padding: 40px;
+    }
+    h1 {
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.08);
+      padding: 25px;
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0px 4px 25px rgba(0,0,0,0.4);
+    }
+    .time-box {
+      margin: 12px 0;
+      padding: 18px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 12px;
+      font-size: 18px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      border-radius: 10px;
+      font-size: 17px;
+      background: #1f2937;
+      color: #f9fafb;
+      border: 1px solid #374151;
+    }
+    a { color: #38bdf8; font-weight: 600; }
+    footer { text-align:center; margin-top:25px; color:#9ca3af; }
+  </style>
+</head>
+<body>
+  <h1>🌍 Live World Clock</h1>
+  <div class="container">
+
+    <div class="time-box" id="userTime">Your Location Time: Loading...</div>
+
+    <div class="time-box" id="japan">Japan Time: Loading...</div>
+    <div class="time-box" id="newyork">New York Time: Loading...</div>
+    <div class="time-box" id="london">London Time: Loading...</div>
+
+    <select id="citySelect">
+      <option value="">Choose a city</option>
+      <option value="Africa/Johannesburg">Johannesburg</option>
+      <option value="Europe/Paris">Paris</option>
+      <option value="Asia/Dubai">Dubai</option>
+    </select>
+
+    <div class="time-box" id="selectedCity">Selected City Time: Choose a city above</div>
+
+    <p><a href="index.html">🏠 Back to Homepage</a></p>
+  </div>
+
+<script>
+  function updateTime() {
+    // bonus: user's current location
+    const user = new Date().toLocaleString([], { timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone });
+    document.getElementById("userTime").innerHTML = "Your Location Time: " + user;
+
+    document.getElementById("japan").innerHTML =
+      "Japan Time: " + new Date().toLocaleString([], { timeZone: "Asia/Tokyo" });
+
+    document.getElementById("newyork").innerHTML =
+      "New York Time: " + new Date().toLocaleString([], { timeZone: "America/New_York" });
+
+    document.getElementById("london").innerHTML =
+      "London Time: " + new Date().toLocaleString([], { timeZone: "Europe/London" });
+  }
+
+  setInterval(updateTime, 1000);
+  updateTime();
+
+  // selected dropdown time
+  document.getElementById("citySelect").addEventListener("change", function() {
+    const city = this.value;
+    if (!city) {
+      document.getElementById("selectedCity").innerHTML = "Selected City Time: Choose a city above";
+      return;
+    }
+    const cityTime = new Date().toLocaleString([], { timeZone: city });
+    document.getElementById("selectedCity").innerHTML = `Selected City Time (${city}): ${cityTime}`;
+  });
+</script>
+</body>
+</html>
